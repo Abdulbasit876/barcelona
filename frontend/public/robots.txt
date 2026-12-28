@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /*/manage-booking
+Disallow: /*/booking-confirmation/
+Disallow: /*/track/
+Disallow: /admin
+Disallow: /driver
+
+Sitemap: https://www.barcelonataxitransfer.com/sitemap.xml
