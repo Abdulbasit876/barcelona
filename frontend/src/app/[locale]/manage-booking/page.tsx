@@ -342,10 +342,10 @@ export default function ManageBookingPage({
 
             {/* Payment Breakdown & Pay Remaining */}
             <div className="navy-card rounded-2xl p-5 space-y-4">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-gold-400" />
                 Payment Summary
-              </h3>
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3">
                   <div className="text-emerald-400 font-semibold uppercase tracking-wider mb-1">
@@ -501,7 +501,7 @@ export default function ManageBookingPage({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-navy-800 pb-4 gap-2">
                 <div className="flex items-center space-x-2 text-white">
                   <MapPin className="w-5 h-5 text-gold-400" />
-                  <h3 className="text-lg font-serif font-bold">Transfer Route Details</h3>
+                  <h2 className="text-lg font-serif font-bold">Transfer Route Details</h2>
                 </div>
                 <div className="text-xs text-ice-400 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />

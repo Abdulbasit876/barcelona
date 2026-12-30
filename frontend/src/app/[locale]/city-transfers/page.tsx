@@ -20,7 +20,7 @@ export default function CityTransfersPage({
             Barcelona City Transfers
           </h1>
           <p className="text-sm sm:text-base text-ice-300">
-            Comfortable door-to-door rides across Barcelona, Eixample, GrÃ cia, Diagonal Mar, and surrounding municipalities with licensed professional chauffeurs.
+            Comfortable door-to-door rides across Barcelona, Eixample, Gràcia, Diagonal Mar, and surrounding municipalities with licensed professional chauffeurs.
           </p>
         </div>
 

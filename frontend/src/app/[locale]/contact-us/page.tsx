@@ -69,9 +69,9 @@ export default function ContactUsPage({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Info Card */}
           <div className="navy-card rounded-2xl p-5 sm:p-6 lg:p-8 space-y-6 lg:col-span-1">
-            <h3 className="text-xl font-serif font-bold text-white">
+            <h2 className="text-xl font-serif font-bold text-white">
               Get In Touch
-            </h3>
+            </h2>
 
             <div className="space-y-4 text-xs text-ice-200">
               <div className="flex items-start space-x-3">
@@ -126,9 +126,9 @@ export default function ContactUsPage({
                 <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-400">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-serif font-bold text-white">
+                <h2 className="text-2xl font-serif font-bold text-white">
                   Message Sent Successfully
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-ice-200 max-w-sm mx-auto">
                   {t('success')}
                 </p>
