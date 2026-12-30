@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /*/manage-booking
 Disallow: /*/booking-confirmation/
 Disallow: /*/track/
 Disallow: /admin
