@@ -83,9 +83,9 @@ export default function CustomQuotePage({
             <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-400">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-serif font-bold text-white">
+            <h2 className="text-2xl font-serif font-bold text-white">
               Quote Request Received
-            </h3>
+            </h2>
             <p className="text-sm text-ice-200 max-w-md mx-auto leading-relaxed">
               {t('success')}
             </p>

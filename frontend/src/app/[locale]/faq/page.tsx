@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: 'What happens if my flight is delayed or arrives early?',
-    a: 'We monitor all flights using real-time aviation radar feeds. If your flight arrives early or is delayed, your chauffeurâ€™s dispatch schedule is automatically adjusted with no extra charge.',
+    a: 'We monitor all flights using real-time aviation radar feeds. If your flight arrives early or is delayed, your chauffeur’s dispatch schedule is automatically adjusted with no extra charge.',
   },
   {
     q: 'Where will I meet my chauffeur at Barcelona Airport?',
@@ -50,7 +50,7 @@ export default function FaqPage({
             Frequently Asked Questions
           </span>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-white">
-            Everything You Need to Know
+            Barcelona Airport & Cruise Transfer FAQ
           </h1>
           <p className="text-xs sm:text-sm text-ice-300">
             Answers to common questions regarding airport pickups, cruise ports, fares, and policies.
@@ -63,7 +63,9 @@ export default function FaqPage({
               key={idx}
               className="navy-card rounded-2xl overflow-hidden border border-navy-800 transition-colors"
             >
+              <h2>
               <button
+                aria-expanded={openIndex === idx}
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                 className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white hover:text-gold-300 transition-colors"
               >
@@ -74,6 +76,7 @@ export default function FaqPage({
                   }`}
                 />
               </button>
+              </h2>
               {openIndex === idx && (
                 <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-ice-300 leading-relaxed border-t border-navy-900">
                   {faq.a}
@@ -84,7 +87,7 @@ export default function FaqPage({
         </div>
 
         <div className="navy-card rounded-2xl p-6 text-center space-y-3 mt-12">
-          <h3 className="text-lg font-serif font-bold text-white">Still have questions?</h3>
+          <h2 className="text-lg font-serif font-bold text-white">Still have questions?</h2>
           <p className="text-xs text-ice-300">
             Our multilingual support operators are available 24 hours a day to assist with custom itineraries.
           </p>

@@ -51,9 +51,9 @@ export default function FleetPage({
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-serif font-bold text-white mb-1 group-hover:text-gold-300 transition-colors">
+                    <h2 className="text-xl font-serif font-bold text-white mb-1 group-hover:text-gold-300 transition-colors">
                       {vehicle.name}
-                    </h3>
+                    </h2>
                     <p className="text-xs text-gold-400 font-semibold mb-3">
                       {vehicle.exampleModels.replace(/Â/g, '')}
                     </p>

@@ -1,74 +1,23 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages } from 'next-intl/server';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import WhatsAppButton from '../../components/WhatsAppButton';
+import { SITE_URL, pageAlternates, siteJsonLd } from '../../lib/seo';
 import '../globals.css';
 
-export async function generateMetadata({
+export function generateMetadata({
   params: { locale },
 }: {
   params: { locale: string };
-}): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: 'hero' });
-
-  const titles: Record<string, string> = {
-    en: 'Barcelona Taxi Transfer | Private Airport, Cruise & VIP Chauffeur',
-    es: 'Barcelona Taxi Transfer | Traslados Privados Aeropuerto y Chófer VIP',
-    fr: 'Barcelona Taxi Transfer | Chauffeur Privé & Transferts Aéroport Barcelone',
-    it: 'Barcelona Taxi Transfer | Autista Privato e Trasferimenti Aeroporto Barcellona',
-  };
-
-  const descriptions: Record<string, string> = {
-    en: 'Reliable private transfers, Barcelona Airport pickups (BCN), cruise port journeys, and luxury tours across Barcelona with transparent fixed pricing and luxury fleet.',
-    es: 'Traslados privados de confianza, recogidas en el Aeropuerto de Barcelona (BCN), puerto de cruceros y tours de lujo con tarifas fijas y chóferes profesionales.',
-    fr: 'Transferts privés fiables, accueils à l’aéroport de Barcelone (BCN), port de croisière et visites privées avec tarification fixe garantie et véhicules de prestige.',
-    it: 'Trasferimenti privati affidabili, arrivi all’aeroporto di Barcellona (BCN), porto crociere e tour panoramici con tariffe fisse e vetture di lusso.',
-  };
-
-  const currentTitle = titles[locale] || titles.en;
-  const currentDesc = descriptions[locale] || descriptions.en;
-
+}): Metadata {
   return {
-    title: {
-      default: currentTitle,
-      template: `%s | Barcelona Taxi Transfer`,
-    },
-    description: currentDesc,
-    metadataBase: new URL('https://www.barcelonataxitransfer.com'),
+    ...pageAlternates(locale, ''),
+    metadataBase: new URL(SITE_URL),
     verification: {
       google: 's96euRQKtZ-qQk7kWzIZOPinyRDT78hu-UqeuHFWdx0',
-    },
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        en: '/en',
-        es: '/es',
-        de: '/de',
-        ar: '/ar',
-        zh: '/zh',
-        fr: '/fr',
-        it: '/it',
-        'x-default': '/en',
-      },
-    },
-    openGraph: {
-      title: currentTitle,
-      description: currentDesc,
-      url: `https://www.barcelonataxitransfer.com/${locale}`,
-      siteName: 'Barcelona Taxi Transfer',
-      locale: locale,
-      type: 'website',
-      images: [
-        {
-          url: '/logo.png',
-          width: 800,
-          height: 800,
-          alt: 'Barcelona Taxi Transfer Logo',
-        },
-      ],
     },
   };
 }
@@ -96,6 +45,10 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-[#070F1C] text-ice-50 flex flex-col antialiased selection:bg-gold-500 selection:text-navy-950">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
+        />
         <NextIntlClientProvider messages={messages} locale={locale}>
           <Header locale={locale} />
           <main className="flex-grow">{children}</main>

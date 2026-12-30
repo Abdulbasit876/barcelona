@@ -69,13 +69,13 @@ export default function AirportTransfersPage({
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm text-ice-200">
             <div className="space-y-2 p-4 rounded-xl bg-navy-950/80 border border-navy-800">
-              <h4 className="font-bold text-gold-400 text-base">Terminal 1 (T1)</h4>
+              <h3 className="font-bold text-gold-400 text-base">Terminal 1 (T1)</h3>
               <p className="text-ice-300">
                 Hub for Vueling, Iberia, Air France, Lufthansa, British Airways, Qatar Airways, Emirates, and Star Alliance carriers. Chauffeur meeting point is directly outside the primary sliding exit gate.
               </p>
             </div>
             <div className="space-y-2 p-4 rounded-xl bg-navy-950/80 border border-navy-800">
-              <h4 className="font-bold text-gold-400 text-base">Terminal 2 (T2A / T2B / T2C)</h4>
+              <h3 className="font-bold text-gold-400 text-base">Terminal 2 (T2A / T2B / T2C)</h3>
               <p className="text-ice-300">
                 Serving EasyJet, Ryanair, Wizz Air, and other European regional flights. Chauffeurs meet guests in the central arrivals plaza beneath the legendary Fernando Botero Horse statue.
               </p>

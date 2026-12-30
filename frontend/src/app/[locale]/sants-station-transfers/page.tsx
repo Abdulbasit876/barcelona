@@ -15,10 +15,10 @@ export default function SantsStationTransfersPage({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs uppercase tracking-widest text-gold-400 font-bold">
-            EstaciÃ³ de Barcelona-Sants
+            Estació de Barcelona-Sants
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white">
-            Barcelona Sants Train Transfers
+            Barcelona Sants Station Transfers
           </h1>
           <p className="text-sm sm:text-base text-ice-300">
             Hassle-free private transfers to and from Barcelona Sants for AVE, TGV, and Ouigo high-speed trains. Sedan €32 | Van €45 fixed rates with 15 minutes free waiting time.
@@ -30,9 +30,9 @@ export default function SantsStationTransfersPage({
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 pt-6 sm:pt-8">
           <div className="navy-card rounded-2xl p-6 space-y-3 border-gold-500/30">
-            <span className="text-xs uppercase tracking-wider font-bold text-gold-400">
+            <h2 className="text-xs uppercase tracking-wider font-bold text-gold-400">
               Sedan Transfers (1 - 4 Passengers)
-            </span>
+            </h2>
             <div className="text-3xl font-serif font-bold text-white">
               €32.00 <span className="text-xs font-sans text-ice-300 font-normal">Base Fare</span>
             </div>
@@ -42,9 +42,9 @@ export default function SantsStationTransfersPage({
           </div>
 
           <div className="navy-card rounded-2xl p-6 space-y-3 border-gold-500/30">
-            <span className="text-xs uppercase tracking-wider font-bold text-gold-400">
+            <h2 className="text-xs uppercase tracking-wider font-bold text-gold-400">
               Van Transfers (5 - 8 Passengers)
-            </span>
+            </h2>
             <div className="text-3xl font-serif font-bold text-white">
               €45.00 <span className="text-xs font-sans text-ice-300 font-normal">Fixed Fare</span>
             </div>

@@ -8,9 +8,9 @@ import { useTranslations } from 'next-intl';
 
 export default function Hero({ locale }: { locale: string }) {
   const t = useTranslations('hero');
-  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
+  const badgeRef = useRef<HTMLHeadingElement>(null);
   const btnRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export default function Hero({ locale }: { locale: string }) {
       <div className="absolute inset-0 z-0">
         <Image
           src="/car-hero.png"
-          alt="Premium Barcelona Taxi Transfer"
+          alt="Private transfer car in Barcelona"
           fill
           className="object-cover object-center"
           priority
@@ -68,23 +68,23 @@ export default function Hero({ locale }: { locale: string }) {
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-28 sm:pt-32 pb-10 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto w-full">
         <div className="max-w-xl lg:max-w-2xl">
-          {/* Badge */}
-          <div
+          {/* Badge: the page h1, because it names the service */}
+          <h1
             ref={badgeRef}
             className="inline-flex items-center px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-[#000000] text-xs font-semibold tracking-widest uppercase mb-6"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gold-400 mr-2 animate-pulse" />
             {t('badge')}
-          </div>
+          </h1>
 
           {/* Main headline */}
-          <h1
+          <div
             ref={headlineRef}
             className="text-3xl sm:text-5xl lg:text-7xl font-black leading-[1.05] tracking-tight mb-6"
           >
             <span className="text-white block">{t('titleLine1')}</span>
             <span className="text-white block text-[0.42em] leading-normal font-bold tracking-normal mt-2">{t('titleLine2')}</span>
-          </h1>
+          </div>
 
           {/* Sub text */}
           <p

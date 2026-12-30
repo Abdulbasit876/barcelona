@@ -59,10 +59,10 @@ export default function QuickBookingWidget({ locale }: { locale: string }) {
     <div className="w-full max-w-4xl mx-auto bg-navy-900/90 backdrop-blur-xl border border-gold-500/30 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl relative z-20">
       <div className="flex items-center justify-between mb-6 border-b border-navy-800 pb-4">
         <div>
-          <h3 className="text-xl sm:text-2xl font-serif font-bold text-white flex items-center">
+          <h2 className="text-xl sm:text-2xl font-serif font-bold text-white flex items-center">
             <Sparkles className="w-5 h-5 text-gold-400 mr-2" />
             {t('title')}
-          </h3>
+          </h2>
           <p className="text-xs text-ice-300 mt-1">{t('pricingNotice')}</p>
         </div>
       </div>

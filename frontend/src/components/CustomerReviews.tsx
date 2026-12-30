@@ -219,7 +219,7 @@ export default function CustomerReviews() {
                 <div className="pt-3 border-t border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-xs font-bold text-navy-950">{r.name}</h4>
+                      <p className="text-xs font-bold text-navy-950">{r.name}</p>
                       <p className="text-[10px] text-gold-600 font-semibold truncate max-w-[170px]">{r.route}</p>
                     </div>
                     {r.verified && (

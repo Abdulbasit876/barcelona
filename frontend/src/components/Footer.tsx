@@ -54,9 +54,9 @@ export default function Footer({ locale }: { locale: string }) {
 
           {/* Useful Links */}
           <div>
-            <h4 className="text-navy-950 font-black text-xs uppercase tracking-[0.15em] mb-4 pb-2 border-b-2 border-gold-500 inline-block">
+            <p className="text-navy-950 font-black text-xs uppercase tracking-[0.15em] mb-4 pb-2 border-b-2 border-gold-500 inline-block">
               {t('quickLinks')}
-            </h4>
+            </p>
             <ul className="space-y-2.5 mt-4">
               {usefulLinks.map((link) => (
                 <li key={link.href + link.labelKey}>
@@ -74,9 +74,9 @@ export default function Footer({ locale }: { locale: string }) {
 
           {/* Our Services */}
           <div>
-            <h4 className="text-navy-950 font-black text-xs uppercase tracking-[0.15em] mb-4 pb-2 border-b-2 border-gold-500 inline-block">
+            <p className="text-navy-950 font-black text-xs uppercase tracking-[0.15em] mb-4 pb-2 border-b-2 border-gold-500 inline-block">
               {t('services')}
-            </h4>
+            </p>
             <ul className="space-y-2.5 mt-4">
               {ourServices.map((svc, i) => (
                 <li key={svc.href + i}>
@@ -94,9 +94,9 @@ export default function Footer({ locale }: { locale: string }) {
 
           {/* Contact Us */}
           <div>
-            <h4 className="text-navy-950 font-black text-xs uppercase tracking-[0.15em] mb-4 pb-2 border-b-2 border-gold-500 inline-block">
+            <p className="text-navy-950 font-black text-xs uppercase tracking-[0.15em] mb-4 pb-2 border-b-2 border-gold-500 inline-block">
               {t('support')}
-            </h4>
+            </p>
             <div className="space-y-4 mt-4">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 text-gold-500 mt-0.5 flex-shrink-0" />

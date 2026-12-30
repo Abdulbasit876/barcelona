@@ -104,9 +104,9 @@ export default function FamousPlacesPage({
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-serif font-bold text-white mb-2 group-hover:text-gold-300 transition-colors">
+                    <h2 className="text-xl font-serif font-bold text-white mb-2 group-hover:text-gold-300 transition-colors">
                       {name}
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-ice-300 leading-relaxed mb-4">
                       {shortDesc}
                     </p>
@@ -175,9 +175,9 @@ export default function FamousPlacesPage({
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-serif font-bold text-white">
+                <h2 className="text-2xl font-serif font-bold text-white">
                   {selectedModalPlace.name[locKey] || selectedModalPlace.name.en}
-                </h3>
+                </h2>
 
                 <p className="text-xs sm:text-sm text-ice-200 leading-relaxed">
                   {selectedModalPlace.description[locKey] || selectedModalPlace.description.en}

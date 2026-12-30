@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage({
             Privacy Policy
           </h1>
           <p className="text-xs text-ice-400 mt-2">
-            Last Updated: October 2026 Â· European General Data Protection Regulation (EU 2016/679)
+            Last Updated: October 2026 · European General Data Protection Regulation (EU 2016/679)
           </p>
         </div>
 

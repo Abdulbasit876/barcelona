@@ -47,7 +47,7 @@ export default function TermsAndConditionsPage({
           <section className="space-y-2">
             <h2 className="text-lg font-serif font-bold text-white">4. Luggage and Vehicle Capacity</h2>
             <p>
-              Passengers must declare the accurate number of suitcases during booking. Chauffeurs reserve the right to decline excess baggage that compromises safety or exceeds the vehicle manufacturerâ€™s load capacity.
+              Passengers must declare the accurate number of suitcases during booking. Chauffeurs reserve the right to decline excess baggage that compromises safety or exceeds the vehicle manufacturer’s load capacity.
             </p>
           </section>
 

@@ -596,7 +596,7 @@ export default function BookTransferPage({
         {step === 1 && (
           <form onSubmit={handleStep1Submit} className={cardContainerClass}>
             <div className="border-b border-[#CFE7F5] pb-4">
-              <h3 className="text-lg font-serif font-bold text-[#0F2346]">{t('step1')}</h3>
+              <h2 className="text-lg font-serif font-bold text-[#0F2346]">{t('step1')}</h2>
             </div>
 
             {/* Transfer Type Selector */}
@@ -831,7 +831,7 @@ export default function BookTransferPage({
         {step === 2 && (
           <form onSubmit={handleStep2Submit} className={cardContainerClass}>
             <div className="border-b border-[#CFE7F5] pb-4">
-              <h3 className="text-lg font-serif font-bold text-[#0F2346]">{t('step2')}</h3>
+              <h2 className="text-lg font-serif font-bold text-[#0F2346]">{t('step2')}</h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1122,7 +1122,7 @@ export default function BookTransferPage({
         {step === 3 && (
           <div className={cardContainerClass}>
             <div className="border-b border-[#CFE7F5] pb-4">
-              <h3 className="text-lg font-serif font-bold text-[#0F2346]">{t('step3')}</h3>
+              <h2 className="text-lg font-serif font-bold text-[#0F2346]">{t('step3')}</h2>
               <p className="text-xs text-[#0F2346]/70 mt-1">
                 Showing vehicles eligible for {passengers} passengers and {luggage} suitcases. Swipe right on any card to see all vehicle photos:
               </p>
@@ -1162,7 +1162,7 @@ export default function BookTransferPage({
                         {v.category.replace('_', ' ')}
                       </span>
                     </div>
-                    <h4 className="text-base font-serif font-bold text-[#0F2346] mb-1">{v.name}</h4>
+                    <h3 className="text-base font-serif font-bold text-[#0F2346] mb-1">{v.name}</h3>
                     <p className="text-xs text-[#0F2346]/70 mb-3">{v.exampleModels.replace(/Â/g, '')}</p>
                     <div className="flex items-center space-x-4 text-xs text-[#0F2346]/80 mb-3">
                       <span className="flex items-center">
@@ -1213,7 +1213,7 @@ export default function BookTransferPage({
         {step === 4 && (
           <div className={cardContainerClass}>
             <div className="border-b border-[#CFE7F5] pb-4">
-              <h3 className="text-lg font-serif font-bold text-[#0F2346]">{t('step4')}</h3>
+              <h2 className="text-lg font-serif font-bold text-[#0F2346]">{t('step4')}</h2>
             </div>
 
             {/* Summary Grid */}
@@ -1348,9 +1348,9 @@ export default function BookTransferPage({
                 <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block mb-1">
                   Final Step 5
                 </span>
-                <h3 className="text-xl font-bold text-[#0F2346] font-sans tracking-tight">
+                <h2 className="text-xl font-bold text-[#0F2346] font-sans tracking-tight">
                   Pay with Credit / Debit Card
-                </h3>
+                </h2>
               </div>
               <div className="flex items-center space-x-2 text-xs text-[#0F2346] bg-white px-3 py-1.5 rounded-lg border border-[#CFE7F5]">
                 <Lock className="w-3.5 h-3.5 text-gold-600" />
