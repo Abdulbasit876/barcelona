@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Plane, Clock, ShieldCheck, MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Link } from '../../../navigation';
 import QuickBookingWidget from '../../../components/QuickBookingWidget';
+import InfoSections from '../../../components/InfoSections';
 
 export default function AirportTransfersPage({
   params: { locale },
@@ -82,6 +83,74 @@ export default function AirportTransfersPage({
             </div>
           </div>
         </div>
+
+        {/* English only until the page text is translated */}
+        {locale === 'en' && (
+          <InfoSections
+            cardsTitle='Popular Routes from Barcelona Airport'
+            cards={[
+              {
+                title: 'Barcelona Airport to City Centre',
+                body: (
+                  <>
+                    By road, the city centre is about 14 km from Terminal 2 and about 17 km from Terminal 1. Outside busy hours, the drive usually takes 20 to 30 minutes. Your driver takes you straight to your address, with no changes on the way. You can book the return trip from the city center to the airport too.
+                  </>
+                ),
+              },
+              {
+                title: 'Barcelona Airport Transfer to Hotel',
+                body: (
+                  <>
+                    Enter your hotel name when you book, and your driver takes you there directly. Some streets in the Gothic Quarter and El Born are closed to cars. If your hotel is on one of them, plan a short walk from the nearest street that cars can use.
+                  </>
+                ),
+              },
+              {
+                title: 'Barcelona Airport to Cruise Port',
+                body: (
+                  <>
+                    Joining a cruise? The port is on the airport side of the city, so you do not need to cross the centre first. Check the terminal letter on your cruise documents and add your ship when you book. See our <Link href="/cruise-port-transfers" className="text-gold-400 hover:text-gold-300 underline">Barcelona cruise port transfers</Link>.
+                  </>
+                ),
+              },
+            ]}
+            questionsTitle='Plan Your Barcelona Airport Transfer'
+            questions={[
+              {
+                title: 'Will I arrive at Terminal 1 or Terminal 2?',
+                body: (
+                  <>
+                    Your airline decides this, so check your ticket before you book. The two terminals are in separate buildings, linked by a free shuttle bus that runs 24 hours a day.
+                  </>
+                ),
+              },
+              {
+                title: 'What do I need to book?',
+                body: (
+                  <>
+                    Have your flight number, arrival date and time, drop-off address, and number of passengers and bags ready. You see your price before you confirm the booking.
+                  </>
+                ),
+              },
+              {
+                title: 'Private transfer or public transport?',
+                body: (
+                  <>
+                    The Aerobús, metro and train work well if you travel light and stay near a stop. A private transfer suits you better if you have heavy bags, travel as a group, or stay far from a station.
+                  </>
+                ),
+              },
+              {
+                title: 'When should I leave for my flight home?',
+                body: (
+                  <>
+                    Start with the check-in time your airline gives you. Then add the drive and some extra time for traffic, which is heavier at rush hour. Use that as your pickup time.
+                  </>
+                ),
+              },
+            ]}
+          />
+        )}
       </div>
     </div>
   );
