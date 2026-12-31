@@ -64,6 +64,59 @@ export function pageAlternates(locale: string, path: string): Metadata {
   };
 }
 
+const eur = (spec: Record<string, unknown>) => ({ priceCurrency: 'EUR', ...spec });
+
+/** Prices confirmed by the client on 2026-12-31. Keep in step with the admin pricing settings. */
+const SERVICE_OFFERS: Record<string, { type: string; offers: Record<string, unknown>[] }> = {
+  '/airport-transfers': {
+    type: 'Airport transfer',
+    offers: [{ priceSpecification: eur({ '@type': 'PriceSpecification', minPrice: 35 }) }],
+  },
+  '/cruise-port-transfers': {
+    type: 'Cruise port transfer',
+    offers: [
+      eur({ name: 'Economy car, 1-4 passengers', price: 42 }),
+      eur({ name: 'Van, 5-8 passengers', price: 70 }),
+    ],
+  },
+  '/sants-station-transfers': {
+    type: 'Train station transfer',
+    offers: [
+      eur({ name: 'Economy car, 1-4 passengers', price: 32 }),
+      eur({ name: 'Van, 5-8 passengers', price: 45 }),
+    ],
+  },
+  '/city-transfers': {
+    type: 'City transfer',
+    offers: [{ priceSpecification: eur({ '@type': 'PriceSpecification', minPrice: 25 }) }],
+  },
+  '/city-tours': {
+    type: 'Private city tour',
+    offers: [
+      { priceSpecification: eur({ '@type': 'UnitPriceSpecification', price: 65, unitCode: 'HUR' }) },
+    ],
+  },
+};
+
+/** Service schema for one service page. */
+export function serviceJsonLd(locale: string, path: string) {
+  const { type, offers } = SERVICE_OFFERS[path];
+  const { title, description } = (SEO_COPY[locale] ?? SEO_COPY.en)[path];
+  const url = `${SITE_URL}/${locale}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: title,
+    description,
+    serviceType: type,
+    url,
+    areaServed: { '@type': 'City', name: 'Barcelona' },
+    provider: { '@id': `${SITE_URL}/#organization` },
+    offers: offers.map((offer) => ({ '@type': 'Offer', url, ...offer })),
+  };
+}
+
 /** Organization and WebSite only: no fares, ratings, licence or contact claims. */
 export function siteJsonLd() {
   return {

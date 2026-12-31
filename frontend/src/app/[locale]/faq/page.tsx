@@ -35,6 +35,9 @@ const FAQS = [
   },
 ];
 
+// The first two answers (waiting time, flight tracking) are confirmed by the client.
+const CONFIRMED_FAQS = 2;
+
 // English only until translated. These answers use public travel facts and stay
 // in the page when closed, so search engines can read them.
 const TRAVEL_FAQS = [
@@ -103,7 +106,7 @@ export default function FaqPage({
                 />
               </button>
               </h2>
-              {(openIndex === idx || idx >= FAQS.length) && (
+              {(openIndex === idx || idx < CONFIRMED_FAQS || idx >= FAQS.length) && (
                 <div
                   hidden={openIndex !== idx}
                   className="px-5 pb-5 pt-1 text-xs sm:text-sm text-ice-300 leading-relaxed border-t border-navy-900"

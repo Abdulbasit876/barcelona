@@ -1290,7 +1290,10 @@ export default function BookTransferPage({
                   <ShieldCheck className="w-4 h-4 text-gold-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-[#0F2346]">Complimentary Waiting Policy: </span>
-                    Includes {pricingBreakdown.freeWaitingTimeMinutes} minutes free waiting time. All taxes, tolls, and luggage handling are included.
+                    {pricingBreakdown.transferType === TransferType.CITY_TOUR
+                      ? 'Your chauffeur stays with you for the whole tour.'
+                      : `Includes ${pricingBreakdown.freeWaitingTimeMinutes} minutes free waiting time.`}{' '}
+                    All taxes, tolls, and luggage handling are included.
                   </div>
                 </div>
 

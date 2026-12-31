@@ -38,7 +38,7 @@ export default function CruisePortTransfersPage({
               €42.00 <span className="text-xs font-sans text-ice-300 font-normal">Base Fare</span>
             </div>
             <p className="text-xs sm:text-sm text-ice-300">
-              Includes Economy, Standard (+€5), and Premium (+€10) sedans. Door-to-pier luggage assistance and 30 minutes free waiting time included.
+              Economy, Standard (+€5), Premium (+€10), and Electric (+€12) cars. Door-to-pier luggage assistance and 30 minutes free waiting time included.
             </p>
           </div>
 

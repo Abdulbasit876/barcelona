@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { pageAlternates } from '../../../lib/seo';
+import { pageAlternates, serviceJsonLd } from '../../../lib/seo';
 
 export function generateMetadata({
   params: { locale },
@@ -11,6 +11,20 @@ export function generateMetadata({
   };
 }
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default function Layout({
+  children,
+  params: { locale },
+}: {
+  children: React.ReactNode;
+  params: { locale: string };
+}) {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(locale, '/sants-station-transfers')) }}
+      />
+      {children}
+    </>
+  );
 }
