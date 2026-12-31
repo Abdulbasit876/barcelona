@@ -14,7 +14,7 @@ export default function ServicesSection({ locale }: { locale: string }) {
       icon: Plane,
       href: '/airport-transfers',
       badge: 'BCN Terminals 1 & 2',
-      pricing: 'From €3.00/km (60 mins free wait)',
+      pricing: 'Taximetered · Min. €35 (60 mins free wait)',
     },
     {
       key: 'cruise',
@@ -41,15 +41,15 @@ export default function ServicesSection({ locale }: { locale: string }) {
       key: 'executive',
       icon: Crown,
       href: '/fleet',
-      badge: 'Mercedes-Benz E & S-Class',
+      badge: 'Mercedes-Benz E 220 & Lexus ES',
       pricing: 'VIP Chauffeur Service',
     },
     {
       key: 'group',
       icon: Users,
       href: '/custom-quote',
-      badge: 'Up to 55+ Passengers',
-      pricing: 'Minivans & Luxury Coaches',
+      badge: '9–50+ Passengers',
+      pricing: 'Price on request',
     },
     {
       key: 'company',

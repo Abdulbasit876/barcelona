@@ -22,7 +22,7 @@ export default function CityToursPage({
             Barcelona Private City Tours
           </h1>
           <p className="text-sm sm:text-base text-ice-300">
-            Discover the architectural masterworks of Antoni Gaudí and Mediterranean vistas at your own pace with a dedicated English-speaking chauffeur at €65 per hour.
+            Discover the architectural masterworks of Antoni Gaudí and Mediterranean vistas at your own pace with a dedicated English-speaking chauffeur at €65 per hour. Your chauffeur stays with you for the whole tour.
           </p>
         </div>
 

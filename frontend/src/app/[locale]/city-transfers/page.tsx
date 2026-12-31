@@ -30,6 +30,35 @@ export default function CityTransfersPage({
 
         {/* English only until the page text is translated */}
         {locale === 'en' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 pt-6 sm:pt-8">
+            <div className="navy-card rounded-2xl p-6 space-y-3 border-gold-500/30">
+              <h2 className="text-xs uppercase tracking-wider font-bold text-gold-400">
+                Short City Rides (Up to 2.5 km)
+              </h2>
+              <div className="text-3xl font-serif font-bold text-white">
+                €25.00 <span className="text-xs font-sans text-ice-300 font-normal">Fixed Fare</span>
+              </div>
+              <p className="text-xs sm:text-sm text-ice-300">
+                Price for an Economy car, with 15 minutes free waiting time. Other vehicle classes cost extra. See <Link href="/fleet" className="text-gold-400 hover:text-gold-300 underline">our fleet</Link>.
+              </p>
+            </div>
+
+            <div className="navy-card rounded-2xl p-6 space-y-3 border-gold-500/30">
+              <h2 className="text-xs uppercase tracking-wider font-bold text-gold-400">
+                Longer City Rides (Over 2.5 km)
+              </h2>
+              <div className="text-3xl font-serif font-bold text-white">
+                €32.50 <span className="text-xs font-sans text-ice-300 font-normal">Example for 5 km</span>
+              </div>
+              <p className="text-xs sm:text-sm text-ice-300">
+                After the first 2.5 km, the fare rises with distance. For example, a 10 km ride costs €47.50 in an Economy car.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* English only until the page text is translated */}
+        {locale === 'en' && (
           <InfoSections
             cardsTitle='Where You Can Go'
             cards={[

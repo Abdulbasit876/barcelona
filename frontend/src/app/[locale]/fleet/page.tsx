@@ -67,9 +67,13 @@ export default function FleetPage({
                             <span className="font-semibold text-white">For 21 Passengers:</span>
                             <span className="font-bold text-gold-300">3 × Mercedes V-Class</span>
                           </div>
-                          <div className="flex justify-between items-center py-1">
+                          <div className="flex justify-between items-center py-1 border-b border-navy-800">
                             <span className="font-semibold text-white">For 16 Passengers:</span>
                             <span className="font-bold text-gold-300">2 × Ford Tourneo</span>
+                          </div>
+                          <div className="flex justify-between items-center py-1">
+                            <span className="font-semibold text-white">For 12 Passengers:</span>
+                            <span className="font-bold text-gold-300">2 × Vans or 1 × Minibus</span>
                           </div>
                         </div>
                       </div>
@@ -82,11 +86,27 @@ export default function FleetPage({
                     <div className="grid grid-cols-2 gap-3 p-3 bg-navy-950 rounded-xl border border-navy-800 text-xs text-ice-200 mb-6">
                       <div className="flex items-center space-x-2">
                         <Users className="w-4 h-4 text-gold-400" />
-                        <span>Up to {vehicle.maxPassengers} Passengers</span>
+                        <span>
+                          {vehicle.category === 'LARGE_GROUP'
+                            ? '9–50+ Passengers'
+                            : `Up to ${vehicle.maxPassengers} Passengers`}
+                        </span>
                       </div>
                       <div className="flex items-center space-x-2">
                         <Briefcase className="w-4 h-4 text-gold-400" />
-                        <span>Up to {vehicle.maxLuggage} Suitcases</span>
+                        <span>
+                          {vehicle.category === 'LARGE_GROUP'
+                            ? 'Luggage by arrangement'
+                            : `Up to ${vehicle.maxLuggage} Suitcases`}
+                        </span>
+                      </div>
+                      <div className="col-span-2 flex justify-between items-center border-t border-navy-800 pt-3">
+                        <span>Extra charge</span>
+                        <span className="font-bold text-gold-300">
+                          {vehicle.category === 'LARGE_GROUP'
+                            ? 'Price on request'
+                            : `€${vehicle.categorySurcharge % 1 ? vehicle.categorySurcharge.toFixed(2) : vehicle.categorySurcharge}`}
+                        </span>
                       </div>
                     </div>
 
@@ -104,7 +124,7 @@ export default function FleetPage({
 
                 <div className="p-6 pt-0">
                   <Link
-                    href={`/book?vehicle=${vehicle.category}`}
+                    href={vehicle.category === 'LARGE_GROUP' ? '/custom-quote' : `/book?vehicle=${vehicle.category}`}
                     className="gold-button w-full py-3.5 rounded-xl text-xs font-bold text-center flex items-center justify-center space-x-2 shadow-gold"
                   >
                     <Calendar className="w-4 h-4" />
@@ -115,6 +135,10 @@ export default function FleetPage({
             );
           })}
         </div>
+
+        <p className="text-xs text-ice-300 text-center max-w-3xl mx-auto leading-relaxed">
+          Extra charges are added to the base transfer price. Van fares from the cruise port and Sants station are fixed totals with no vehicle extra. Passenger and luggage space depend on the exact vehicle.
+        </p>
       </div>
     </div>
   );
