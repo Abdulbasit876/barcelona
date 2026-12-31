@@ -35,12 +35,38 @@ const FAQS = [
   },
 ];
 
+// English only until translated. These answers use public travel facts and stay
+// in the page when closed, so search engines can read them.
+const TRAVEL_FAQS = [
+  {
+    q: 'How far is Barcelona Airport from the city centre?',
+    a: 'By road, the city centre is about 14 km from Terminal 2 and about 17 km from Terminal 1. The drive usually takes 20 to 30 minutes outside busy hours, and longer at rush hour.',
+  },
+  {
+    q: 'Is my flight at Terminal 1 or Terminal 2?',
+    a: 'Your airline decides the terminal, so check your ticket or booking confirmation. The terminals are in separate buildings, linked by a free shuttle bus that runs 24 hours a day.',
+  },
+  {
+    q: 'How far is the Barcelona cruise port from the city centre?',
+    a: 'The main cruise pier, Moll Adossat, is about 3 km by road from the bottom of La Rambla. It is a long walk with suitcases, so most passengers take a car, taxi or shuttle bus.',
+  },
+  {
+    q: 'How do I find my cruise terminal in Barcelona?',
+    a: 'Look for the terminal letter in your cruise documents. Terminals A to E and H are all on the Moll Adossat pier. Check again shortly before you travel, because the terminal can change.',
+  },
+  {
+    q: 'What information do I need to book a transfer?',
+    a: 'You need your travel date and time, pickup and drop-off addresses, and number of passengers and bags. Add your flight number, ship name or train number if you have one.',
+  },
+];
+
 export default function FaqPage({
   params: { locale },
 }: {
   params: { locale: string };
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const faqs = locale === 'en' ? [...FAQS, ...TRAVEL_FAQS] : FAQS;
 
   return (
     <div className="pt-28 pb-16 bg-navy-950 min-h-screen">
@@ -58,7 +84,7 @@ export default function FaqPage({
         </div>
 
         <div className="space-y-4">
-          {FAQS.map((faq, idx) => (
+          {faqs.map((faq, idx) => (
             <div
               key={idx}
               className="navy-card rounded-2xl overflow-hidden border border-navy-800 transition-colors"
@@ -77,8 +103,11 @@ export default function FaqPage({
                 />
               </button>
               </h2>
-              {openIndex === idx && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-ice-300 leading-relaxed border-t border-navy-900">
+              {(openIndex === idx || idx >= FAQS.length) && (
+                <div
+                  hidden={openIndex !== idx}
+                  className="px-5 pb-5 pt-1 text-xs sm:text-sm text-ice-300 leading-relaxed border-t border-navy-900"
+                >
                   {faq.a}
                 </div>
               )}

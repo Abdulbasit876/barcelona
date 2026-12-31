@@ -1,10 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import WhatsAppButton from '../../components/WhatsAppButton';
+import { locales } from '../../i18n';
 import { SITE_URL, pageAlternates, siteJsonLd } from '../../lib/seo';
 import '../globals.css';
 
@@ -29,6 +31,9 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: { locale: string };
 }) {
+  // Addresses with a dot, such as /llms.txt, skip the middleware and land here.
+  if (!locales.includes(locale)) notFound();
+
   const messages = await getMessages();
 
   return (

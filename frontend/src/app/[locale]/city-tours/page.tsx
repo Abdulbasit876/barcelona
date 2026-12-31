@@ -4,6 +4,7 @@ import React from 'react';
 import { Compass, Clock, MapPin, Sparkles, Calendar, ArrowRight } from 'lucide-react';
 import { Link } from '../../../navigation';
 import QuickBookingWidget from '../../../components/QuickBookingWidget';
+import InfoSections from '../../../components/InfoSections';
 
 export default function CityToursPage({
   params: { locale },
@@ -77,6 +78,74 @@ export default function CityToursPage({
         </div>
 
         <QuickBookingWidget locale={locale} />
+
+        {/* English only until the page text is translated */}
+        {locale === 'en' && (
+          <InfoSections
+            cardsTitle='Ideas for Your Private Barcelona Tour'
+            cards={[
+              {
+                title: 'Gaudí’s Barcelona',
+                body: (
+                  <>
+                    See the Sagrada Família, then Casa Batlló and La Pedrera on Passeig de Gràcia, and finish at Park Güell. These sights are spread across the city, so a car saves you time between them.
+                  </>
+                ),
+              },
+              {
+                title: 'Old Town, Montjuïc and the Sea',
+                body: (
+                  <>
+                    Walk through the Gothic Quarter, then drive up to Montjuïc for views over the city and the port. End the day by the beach in Barceloneta.
+                  </>
+                ),
+              },
+              {
+                title: 'Day Trips from Barcelona',
+                body: (
+                  <>
+                    Visit the mountain monastery of Montserrat, the Penedès wine country, the old town of Girona or the Costa Brava. Send us your plan through the <Link href="/custom-quote" className="text-gold-400 hover:text-gold-300 underline">custom quote form</Link>.
+                  </>
+                ),
+              },
+            ]}
+            questionsTitle='Plan Your Barcelona Tour'
+            questions={[
+              {
+                title: 'Should I book a half day or a full day?',
+                body: (
+                  <>
+                    Four hours suits a first look at the main Gaudí sights. Eight hours gives you time to go inside one or two of them and still see Montjuïc and the Gothic Quarter.
+                  </>
+                ),
+              },
+              {
+                title: 'Do I need tickets in advance?',
+                body: (
+                  <>
+                    Yes, for the most popular sights. The Sagrada Família, Park Güell and Casa Batlló use timed tickets that can sell out. Buy yours before you travel, then plan the route around the entry times.
+                  </>
+                ),
+              },
+              {
+                title: 'Which places should I put on my list?',
+                body: (
+                  <>
+                    Start with two or three places you most want to see, and leave time to enjoy each one. Our guide to <Link href="/famous-places" className="text-gold-400 hover:text-gold-300 underline">famous places in Barcelona</Link> shows how long to allow.
+                  </>
+                ),
+              },
+              {
+                title: 'What is the best time of day to start?',
+                body: (
+                  <>
+                    Mornings are usually cooler and quieter at the main sights, above all in summer. Late afternoon is a good time for the viewpoints on Montjuïc.
+                  </>
+                ),
+              },
+            ]}
+          />
+        )}
       </div>
     </div>
   );

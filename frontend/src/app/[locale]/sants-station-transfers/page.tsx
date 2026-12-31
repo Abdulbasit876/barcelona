@@ -4,6 +4,7 @@ import React from 'react';
 import { Train, Clock, ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Link } from '../../../navigation';
 import QuickBookingWidget from '../../../components/QuickBookingWidget';
+import InfoSections from '../../../components/InfoSections';
 
 export default function SantsStationTransfersPage({
   params: { locale },
@@ -53,6 +54,74 @@ export default function SantsStationTransfersPage({
             </p>
           </div>
         </div>
+
+        {/* English only until the page text is translated */}
+        {locale === 'en' && (
+          <InfoSections
+            cardsTitle='Popular Routes from Sants Station'
+            cards={[
+              {
+                title: 'Sants Station to Barcelona Airport',
+                body: (
+                  <>
+                    Go from your train to Terminal 1 or Terminal 2 in one ride. Check which terminal your airline uses before you book, because the two are in separate buildings. See all <Link href="/airport-transfers" className="text-gold-400 hover:text-gold-300 underline">Barcelona airport transfers</Link>.
+                  </>
+                ),
+              },
+              {
+                title: 'Sants Station to Cruise Port',
+                body: (
+                  <>
+                    Arriving by train to join a cruise? Book a direct ride to your terminal, with no metro stairs or bus changes. See our <Link href="/cruise-port-transfers" className="text-gold-400 hover:text-gold-300 underline">Barcelona cruise port transfers</Link> for help finding your terminal.
+                  </>
+                ),
+              },
+              {
+                title: 'Sants Station to Your Hotel',
+                body: (
+                  <>
+                    Sants is in the west of the city, a short drive from Eixample and Plaça d’Espanya. Enter your hotel name when you book, and your driver takes you there directly.
+                  </>
+                ),
+              },
+            ]}
+            questionsTitle='Plan Your Sants Station Transfer'
+            questions={[
+              {
+                title: 'Which trains use Barcelona Sants?',
+                body: (
+                  <>
+                    Sants is the city’s main railway station. High-speed trains from Madrid arrive here, run by AVE, Avlo, Ouigo and iryo. So do trains from Paris and other cities in France.
+                  </>
+                ),
+              },
+              {
+                title: 'What pickup time should I choose?',
+                body: (
+                  <>
+                    Use your train’s scheduled arrival time and allow a few minutes to walk from the platform with your bags. Add your train number so your driver knows which arrival to look for.
+                  </>
+                ),
+              },
+              {
+                title: 'How early should I arrive for my train?',
+                body: (
+                  <>
+                    Before you board a high-speed train, your luggage goes through an X-ray check and your ticket is checked. Allow time for this, plus some extra for traffic on the way to the station.
+                  </>
+                ),
+              },
+              {
+                title: 'What do I need to book?',
+                body: (
+                  <>
+                    Have your train number, travel date, drop-off address, and number of passengers and bags ready. You see your price before you confirm the booking.
+                  </>
+                ),
+              },
+            ]}
+          />
+        )}
       </div>
     </div>
   );

@@ -2,7 +2,9 @@
 
 import React from 'react';
 import { MapPin, Clock, ShieldCheck, Car } from 'lucide-react';
+import { Link } from '../../../navigation';
 import QuickBookingWidget from '../../../components/QuickBookingWidget';
+import InfoSections from '../../../components/InfoSections';
 
 export default function CityTransfersPage({
   params: { locale },
@@ -25,6 +27,74 @@ export default function CityTransfersPage({
         </div>
 
         <QuickBookingWidget locale={locale} />
+
+        {/* English only until the page text is translated */}
+        {locale === 'en' && (
+          <InfoSections
+            cardsTitle='Where You Can Go'
+            cards={[
+              {
+                title: 'Hotels and Apartments',
+                body: (
+                  <>
+                    Move between hotels or reach a holiday apartment with all your luggage in one car. Enter both addresses when you book, and your driver takes you from door to door.
+                  </>
+                ),
+              },
+              {
+                title: 'Dinners, Events and Meetings',
+                body: (
+                  <>
+                    Arrive at a restaurant, concert, trade fair or meeting without looking for parking. For a group or an event with several stops, ask for a <Link href="/custom-quote" className="text-gold-400 hover:text-gold-300 underline">custom transfer quote</Link>.
+                  </>
+                ),
+              },
+              {
+                title: 'Station, Airport and Cruise Port',
+                body: (
+                  <>
+                    Connect any address in the city with your next trip. See our pages for <Link href="/airport-transfers" className="text-gold-400 hover:text-gold-300 underline">Barcelona Airport</Link>, the <Link href="/cruise-port-transfers" className="text-gold-400 hover:text-gold-300 underline">cruise port</Link> and <Link href="/sants-station-transfers" className="text-gold-400 hover:text-gold-300 underline">Sants station</Link>.
+                  </>
+                ),
+              },
+            ]}
+            questionsTitle='Plan Your Barcelona City Transfer'
+            questions={[
+              {
+                title: 'When is a private transfer better than the metro?',
+                body: (
+                  <>
+                    The metro is quick for short trips with a small bag. A private car is easier with suitcases, in formal clothes, late in the evening, or when several people travel together.
+                  </>
+                ),
+              },
+              {
+                title: 'Can a car reach the old town?',
+                body: (
+                  <>
+                    Cars can get close to most addresses, but some streets in the Gothic Quarter, El Born and Barceloneta are narrow or closed to traffic. Allow a few minutes to walk to or from the nearest open street.
+                  </>
+                ),
+              },
+              {
+                title: 'How early should I book?',
+                body: (
+                  <>
+                    Book as soon as you know your plans. Demand for cars is higher in summer and during large trade fairs, when many visitors travel at the same time.
+                  </>
+                ),
+              },
+              {
+                title: 'Can I travel to a town outside Barcelona?',
+                body: (
+                  <>
+                    For a longer trip, such as Montserrat, Girona or the Costa Brava, send your route and dates through our <Link href="/custom-quote" className="text-gold-400 hover:text-gold-300 underline">custom quote form</Link>.
+                  </>
+                ),
+              },
+            ]}
+          />
+        )}
       </div>
     </div>
   );
